@@ -1,0 +1,60 @@
+========================================
+QUICK START: Deploy to GitHub Pages
+========================================
+
+🚀 FASTEST WAY TO SHARE YOUR APP:
+
+1. Go to: https://github.com/signup
+   (Create account if needed)
+
+2. Click "+" → "New repository"
+   Name: goat-weight-calculator
+   Make it: PUBLIC
+   Click: "Create repository"
+
+3. Click: "uploading an existing file"
+   
+4. Drag ALL these files from your folder:
+   ✓ index.html
+   ✓ styles.css
+   ✓ script.js
+   ✓ index-alternative.html
+   ✓ styles-alternative.css
+   ✓ script-alternative.js
+   ✓ README.md
+
+5. Click: "Commit changes"
+
+6. Go to: Settings → Pages
+   Source: "main" branch
+   Click: "Save"
+
+7. Wait 2 minutes, then refresh the page
+
+8. YOUR LIVE URL:
+   https://YOUR-USERNAME.github.io/goat-weight-calculator/
+
+9. SHARE WITH FRIENDS! 🎉
+
+========================================
+
+TWO VERSIONS TO SHARE:
+
+Version 1 (Simple):
+https://YOUR-USERNAME.github.io/goat-weight-calculator/
+
+Version 2 (Step-by-Step):
+https://YOUR-USERNAME.github.io/goat-weight-calculator/index-alternative.html
+
+========================================
+
+TOTAL TIME: 5-10 minutes
+COST: 100% FREE
+WORKS ON: All devices (phone, tablet, computer)
+
+========================================
+
+Need detailed help?
+Open: GITHUB-DEPLOYMENT-STEPS.md
+
+========================================

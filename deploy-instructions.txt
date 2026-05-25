@@ -1,0 +1,57 @@
+========================================
+QUICK DEPLOYMENT INSTRUCTIONS
+========================================
+
+EASIEST METHOD - Netlify Drop (2 minutes):
+==========================================
+
+1. Open your web browser and go to: https://app.netlify.com/drop
+
+2. Drag and drop the ENTIRE "goat-weight-calculator" folder onto the page
+
+3. Wait 30 seconds - Your app is now LIVE!
+
+4. Netlify will give you a URL like: https://random-name-123.netlify.app
+
+5. OPTIONAL: Click "Site settings" → "Change site name" to customize your URL
+   Example: https://goat-calculator.netlify.app
+
+6. Share this URL with your customers!
+
+========================================
+
+ALTERNATIVE - GitHub Pages (10 minutes):
+========================================
+
+1. Go to: https://github.com/signup (create account if needed)
+
+2. Click "New repository" (green button)
+
+3. Name: goat-weight-calculator
+   Make it: Public
+   Click: "Create repository"
+
+4. Click: "uploading an existing file"
+
+5. Drag these files:
+   - index.html
+   - styles.css
+   - script.js
+   - README.md
+
+6. Click: "Commit changes"
+
+7. Go to: Settings → Pages
+
+8. Under "Source": Select "main" branch → Save
+
+9. Your URL will be: https://YOUR-USERNAME.github.io/goat-weight-calculator/
+
+10. Share with customers!
+
+========================================
+
+NEED HELP?
+Just let me know which method you want to use and I can guide you step-by-step!
+
+========================================

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goat Weight Calculator - Step by Step</title>
+    <link rel="stylesheet" href="styles-alternative.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐐 Goat Weight Calculator</h1>
+            <p>Step-by-step measurement guide</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step active" id="step1-indicator">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Heart Girth</div>
+                </div>
+                <div class="step" id="step2-indicator">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Height</div>
+                </div>
+                <div class="step" id="step3-indicator">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Length</div>
+                </div>
+                <div class="step" id="step4-indicator">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Result</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1: Heart Girth -->
+        <div class="measurement-card active" id="step1">
+            <div class="card-content">
+                <div class="measurement-icon">📏</div>
+                <h2>Step 1: Measure Heart Girth</h2>
+                <p class="instruction">Measure the circumference around the chest, just behind the front legs</p>
+                
+                <div class="visual-guide">
+                    <div class="goat-diagram">
+                        <div class="diagram-text">🐐</div>
+                        <div class="measurement-line heart-girth"></div>
+                        <div class="measurement-label">Heart Girth</div>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <label for="heartGirthInput">Enter measurement (cm):</label>
+                    <input type="number" id="heartGirthInput" step="0.1" min="0" placeholder="e.g., 75.5">
+                    <div class="tips">
+                        💡 <strong>Tip:</strong> Use a flexible measuring tape and ensure the goat is standing calmly
+                    </div>
+                </div>
+
+                <button class="btn-next" onclick="goToStep(2)">Next Step →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Height at Withers -->
+        <div class="measurement-card" id="step2">
+            <div class="card-content">
+                <div class="measurement-icon">📐</div>
+                <h2>Step 2: Measure Height at Withers (HG)</h2>
+                <p class="instruction">Measure from the ground to the highest point of the shoulders</p>
+                
+                <div class="visual-guide">
+                    <div class="goat-diagram">
+                        <div class="diagram-text">🐐</div>
+                        <div class="measurement-line height"></div>
+                        <div class="measurement-label">Height at Withers</div>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <label for="hgInput">Enter measurement (cm):</label>
+                    <input type="number" id="hgInput" step="0.1" min="0" placeholder="e.g., 65.0">
+                    <div class="tips">
+                        💡 <strong>Tip:</strong> Measure vertically from ground to the top of shoulders
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-back" onclick="goToStep(1)">← Back</button>
+                    <button class="btn-next" onclick="goToStep(3)">Next Step →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Body Length -->
+        <div class="measurement-card" id="step3">
+            <div class="card-content">
+                <div class="measurement-icon">📏</div>
+                <h2>Step 3: Measure Body Length (SHG)</h2>
+                <p class="instruction">Measure from the point of shoulder to the pin bone</p>
+                
+                <div class="visual-guide">
+                    <div class="goat-diagram">
+                        <div class="diagram-text">🐐</div>
+                        <div class="measurement-line length"></div>
+                        <div class="measurement-label">Body Length</div>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <label for="shgInput">Enter measurement (cm):</label>
+                    <input type="number" id="shgInput" step="0.1" min="0" placeholder="e.g., 70.0">
+                    <div class="tips">
+                        💡 <strong>Tip:</strong> Measure along the body from shoulder to rear
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-back" onclick="goToStep(2)">← Back</button>
+                    <button class="btn-calculate" onclick="calculateWeight()">Calculate Weight 🎯</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Results -->
+        <div class="measurement-card" id="step4">
+            <div class="card-content">
+                <div class="measurement-icon">🎉</div>
+                <h2>Estimated Goat Weight</h2>
+                
+                <div class="formula-display">
+                    <h3>Formula Used:</h3>
+                    <div class="formula-box">
+                        Weight = (Heart Girth × HG × SHG) / 660
+                    </div>
+                    <div class="calculation-breakdown" id="calculationBreakdown"></div>
+                </div>
+
+                <div class="result-display">
+                    <div class="result-card kg">
+                        <div class="result-label">Weight in Kilograms</div>
+                        <div class="result-value" id="resultKg">0.00 kg</div>
+                    </div>
+                    <div class="result-card lbs">
+                        <div class="result-label">Weight in Pounds</div>
+                        <div class="result-value" id="resultLbs">0.00 lbs</div>
+                    </div>
+                </div>
+
+                <div class="measurements-summary" id="measurementsSummary"></div>
+
+                <div class="button-group">
+                    <button class="btn-back" onclick="goToStep(3)">← Back</button>
+                    <button class="btn-restart" onclick="restartCalculator()">🔄 New Calculation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-alternative.js"></script>
+</body>
+</html>
